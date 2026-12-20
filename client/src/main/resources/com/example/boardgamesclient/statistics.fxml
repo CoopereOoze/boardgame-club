@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.boardgamesclient.controller.StatisticsController" spacing="20">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+    <VBox spacing="10" minWidth="380" styleClass="stats-panel">
+        <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+        <Label text="Показатели клуба" styleClass="title"/>
+        <GridPane hgap="15" vgap="10">
+            <Label text="Пользователей системы:" GridPane.rowIndex="0"/>
+            <Label fx:id="usersLabel" styleClass="stat-value" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Label text="Игр в каталоге:" GridPane.rowIndex="1"/>
+            <Label fx:id="gamesLabel" styleClass="stat-value" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            <Label text="Экземпляров игр:" GridPane.rowIndex="2"/>
+            <Label fx:id="copiesLabel" styleClass="stat-value" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            <Label text="Всего встреч / предстоящих:" GridPane.rowIndex="3"/>
+            <Label fx:id="eventsLabel" styleClass="stat-value" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            <Label text="Средняя длительность партии:" GridPane.rowIndex="4"/>
+            <Label fx:id="playTimeLabel" styleClass="stat-value" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            <Label text="Среднее число участников встречи:" GridPane.rowIndex="5"/>
+            <Label fx:id="participantsLabel" styleClass="stat-value" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+            <Label text="Средняя заполненность встреч:" GridPane.rowIndex="6"/>
+            <Label fx:id="fillLabel" styleClass="stat-value" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+            <Label text="Самая популярная игра:" GridPane.rowIndex="7"/>
+            <Label fx:id="popularLabel" styleClass="stat-value" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+        </GridPane>
+        <Button text="Обновить" onAction="#load"/>
+    </VBox>
+    <BarChart fx:id="genreChart" title="Количество игр по жанрам" legendVisible="false" animated="false" HBox.hgrow="ALWAYS">
+        <xAxis><CategoryAxis label="Жанр" animated="false"/></xAxis>
+        <yAxis><NumberAxis fx:id="countAxis" label="Игр" autoRanging="false" lowerBound="0" tickUnit="1" minorTickVisible="false" animated="false"/></yAxis>
+    </BarChart>
+</HBox>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.boardgamesclient.controller.LoginController"
+      styleClass="form-page" spacing="10" alignment="CENTER">
+    <padding><Insets top="30" right="50" bottom="30" left="50"/></padding>
+    <Label text="🎲" styleClass="logo"/>
+    <Label text="Клуб настольных игр" styleClass="title"/>
+    <Label text="Вход в систему" styleClass="subtitle"/>
+
+    <Label text="Email (логин):"/>
+    <TextField fx:id="emailField" promptText="user@club.ru" onAction="#onLogin"/>
+    <Label text="Пароль:"/>
+    <PasswordField fx:id="passwordField" promptText="пароль" onAction="#onLogin"/>
+
+    <Label fx:id="errorLabel" styleClass="error" wrapText="true"/>
+    <Button text="Войти" defaultButton="true" maxWidth="Infinity" styleClass="primary" onAction="#onLogin"/>
+    <Hyperlink text="Нет учётной записи? Зарегистрироваться" onAction="#onRegister"/>
+</VBox>

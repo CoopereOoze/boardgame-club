@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.boardgamesclient.controller.MainController">
+    <top>
+        <VBox>
+            <MenuBar>
+                <Menu text="Файл">
+                    <MenuItem text="Сменить пользователя" onAction="#onLogout"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Выход" onAction="#onExit"/>
+                </Menu>
+                <Menu text="Справка">
+                    <MenuItem text="Об авторе" onAction="#onAbout"/>
+                </Menu>
+            </MenuBar>
+            <HBox styleClass="header" spacing="10" alignment="CENTER_LEFT">
+                <padding><Insets top="10" right="15" bottom="10" left="15"/></padding>
+                <Label text="🎲 Клуб настольных игр" styleClass="header-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="userLabel" styleClass="header-user"/>
+                <Button text="Выйти" onAction="#onLogout"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+            <Tab fx:id="gamesTab" text="Каталог игр">
+                <fx:include fx:id="games" source="games.fxml"/>
+            </Tab>
+            <Tab fx:id="eventsTab" text="Игровые встречи">
+                <fx:include fx:id="events" source="events.fxml"/>
+            </Tab>
+            <Tab fx:id="statisticsTab" text="Статистика">
+                <fx:include fx:id="statistics" source="statistics.fxml"/>
+            </Tab>
+            <Tab fx:id="usersTab" text="Пользователи">
+                <fx:include fx:id="users" source="users.fxml"/>
+            </Tab>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox styleClass="status-bar">
+            <padding><Insets top="4" right="10" bottom="4" left="10"/></padding>
+            <Label fx:id="statusLabel"/>
+        </HBox>
+    </bottom>
+</BorderPane>

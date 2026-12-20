@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.boardgamesclient.controller.GamesController" spacing="8">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <!-- Панель поиска -->
+    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <Label text="Поиск:"/>
+        <TextField fx:id="searchField" promptText="название или издатель" prefWidth="200" onAction="#onSearch"/>
+        <Label text="Жанр:"/>
+        <ComboBox fx:id="genreBox" prefWidth="150"/>
+        <Label text="Игроков:"/>
+        <Spinner fx:id="playersSpinner" prefWidth="80" editable="true">
+            <tooltip><Tooltip text="Показать игры для указанного числа игроков (0 - любое)"/></tooltip>
+        </Spinner>
+        <Button text="Найти" styleClass="primary" onAction="#onSearch"/>
+        <Button text="Сбросить" onAction="#onReset"/>
+    </HBox>
+
+    <!-- Кнопки управления (видны сотруднику и администратору) -->
+    <HBox fx:id="editBar" spacing="8">
+        <Button text="➕ Добавить игру" onAction="#onAdd"/>
+        <Button fx:id="editButton" text="✏ Изменить" onAction="#onEdit"/>
+        <Button fx:id="deleteButton" text="🗑 Удалить" styleClass="danger" onAction="#onDelete"/>
+    </HBox>
+
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+        <placeholder><Label text="Игры не найдены"/></placeholder>
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Название" prefWidth="190"/>
+            <TableColumn fx:id="genreColumn" text="Жанр" prefWidth="120"/>
+            <TableColumn fx:id="publisherColumn" text="Издатель" prefWidth="140"/>
+            <TableColumn fx:id="playersColumn" text="Игроков" prefWidth="80"/>
+            <TableColumn fx:id="timeColumn" text="Время, мин" prefWidth="90"/>
+            <TableColumn fx:id="ageColumn" text="Возраст" prefWidth="70"/>
+            <TableColumn fx:id="copiesColumn" text="Экземпляров" prefWidth="95"/>
+        </columns>
+    </TableView>
+    <Label fx:id="descriptionLabel" wrapText="true" styleClass="description"
+           text="Выберите игру в таблице, чтобы увидеть описание"/>
+</VBox>

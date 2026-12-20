@@ -1,0 +1,13 @@
+# Для тестов используется встроенная БД H2 в режиме совместимости с PostgreSQL.
+# Таблицы создаются теми же миграциями Flyway, что и в рабочей БД.
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+jwt:
+  secret: testsecretkeyfortestsonlymustbeatleast256bitslongtestsecretkey
+  lifetime-minutes: 60

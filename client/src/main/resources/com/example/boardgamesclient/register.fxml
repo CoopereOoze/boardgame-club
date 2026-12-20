@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.boardgamesclient.controller.RegisterController"
+      styleClass="form-page" spacing="8" alignment="CENTER">
+    <padding><Insets top="25" right="50" bottom="25" left="50"/></padding>
+    <Label text="Регистрация посетителя" styleClass="title"/>
+
+    <Label text="Имя и фамилия:"/>
+    <TextField fx:id="nameField" promptText="Иван Иванов"/>
+    <Label text="Email (логин):"/>
+    <TextField fx:id="emailField" promptText="ivan@mail.ru"/>
+    <Label text="Пароль (не короче 6 символов):"/>
+    <PasswordField fx:id="passwordField"/>
+    <Label text="Повторите пароль:"/>
+    <PasswordField fx:id="repeatField" onAction="#onRegister"/>
+
+    <Label fx:id="errorLabel" styleClass="error" wrapText="true"/>
+    <Button text="Зарегистрироваться" defaultButton="true" maxWidth="Infinity" styleClass="primary" onAction="#onRegister"/>
+    <Hyperlink text="Назад ко входу" onAction="#onBack"/>
+</VBox>

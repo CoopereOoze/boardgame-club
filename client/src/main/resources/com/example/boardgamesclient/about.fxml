@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!-- Окно "Об авторе". Чтобы изменить данные - отредактируйте текст ниже. -->
+<VBox xmlns:fx="http://javafx.com/fxml" spacing="8" prefWidth="520" styleClass="form-page">
+    <padding><Insets top="20" right="25" bottom="20" left="25"/></padding>
+    <Label text="Об авторе" styleClass="title"/>
+    <Separator/>
+    <GridPane hgap="12" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="ФИО:" styleClass="bold" GridPane.rowIndex="0"/>
+        <Label text="Березин М. Г." GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Группа:" styleClass="bold" GridPane.rowIndex="1"/>
+        <Label text="ТРПО24-4" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Учебное заведение:" styleClass="bold" GridPane.rowIndex="2"/>
+        <Label text="Финансовый университет при Правительстве РФ" wrapText="true"
+               GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Контакты:" styleClass="bold" GridPane.rowIndex="3"/>
+        <Label text="e-mail: 248349@edu.fa.ru" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Руководитель:" styleClass="bold" GridPane.rowIndex="4"/>
+        <Label text="Цыренов Д. Г., к.э.н., старший преподаватель" wrapText="true"
+               GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Сроки работы:" styleClass="bold" GridPane.rowIndex="5"/>
+        <Label text="01.09.2026 – 31.12.2026" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Label text="Опыт работы с технологиями проекта:" styleClass="bold"/>
+    <Label wrapText="true"
+           text="В течение семестра по дисциплине «Современные технологии программирования» изучены Java 21, Spring Boot (REST API, Spring Security, JWT), Spring Data JPA и Hibernate, PostgreSQL, JavaFX, тестирование JUnit и Mockito. В курсовой работе дополнительно освоены миграции Flyway, логирование Logback, документирование API в Swagger и контейнеризация Docker."/>
+</VBox>

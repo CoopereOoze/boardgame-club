@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.boardgamesclient.controller.EventDialogController"
+      spacing="10" prefWidth="460" styleClass="form-page">
+    <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label text="Название*:" GridPane.rowIndex="0"/>
+        <TextField fx:id="titleField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label text="Игра*:" GridPane.rowIndex="1"/>
+        <ComboBox fx:id="gameBox" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label text="Дата*:" GridPane.rowIndex="2"/>
+        <DatePicker fx:id="datePicker" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label text="Время (ЧЧ:ММ)*:" GridPane.rowIndex="3"/>
+        <TextField fx:id="timeField" promptText="19:00" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Номер стола:" GridPane.rowIndex="4"/>
+        <Spinner fx:id="tableSpinner" editable="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        <Label text="Ведущий*:" GridPane.rowIndex="5"/>
+        <TextField fx:id="hostField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+        <Label text="Мест:" GridPane.rowIndex="6"/>
+        <Spinner fx:id="seatsSpinner" editable="true" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+    <Label fx:id="errorLabel" styleClass="error" wrapText="true"/>
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Сохранить" defaultButton="true" styleClass="primary" onAction="#onSave"/>
+        <Button text="Отмена" cancelButton="true" onAction="#onCancel"/>
+    </HBox>
+</VBox>

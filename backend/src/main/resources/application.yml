@@ -1,0 +1,31 @@
+# Настройки сервера. Значения в ${...:по_умолчанию} можно переопределить
+# переменными окружения (так делает docker-compose.yml).
+server:
+  port: 8080
+
+spring:
+  application:
+    name: boardgames-server
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/boardgames_db}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      # Схему БД создаёт Flyway, Hibernate только проверяет соответствие
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# Swagger UI: http://localhost:8080/swagger-ui.html
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+
+# Секрет для подписи JWT (в реальном проекте хранится вне кода)
+jwt:
+  secret: ${JWT_SECRET:boardgameclubsecretkeyforjwtsignaturemustbeatleast256bitslong2026}
+  lifetime-minutes: 120
